@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy New Year ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.5em;
+    }
+
+    #countdown {
+      font-size: 2em;
+      margin-top: 20px;
+    }
+
+    #message {
+      display: none;
+      font-size: 1.8em;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 id="title">Waiting for New Year 🎆</h1>
+  <div id="countdown"></div>
+
+  <div id="message">
+    <h1>Happy New Year ❤️</h1>
+    <p>
+      To the most special person in my life,<br><br>
+      Thank you for an amazing 1 year and 7 months.<br>
+      Every moment with you means everything to me.<br><br>
+      Here’s to more smiles, memories, and dreams together.<br><br>
+      I’m so grateful for you 💕
+    </p>
+  </div>
+</div>
+
+<script>
+  const newYear = new Date("January 1, 2026 00:00:00").getTime();
+
+  const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = newYear - now;
+
+    if (distance <= 0) {
+      clearInterval(timer);
+      document.getElementById("title").style.display = "none";
+      document.getElementById("countdown").style.display = "none";
+      document.getElementById("message").style.display = "block";
+      return;
+    }
+
+    const hours = Math.floor((distance / (1000 * 60 * 60)));
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+      `${hours}h ${minutes}m ${seconds}s`;
+  }, 1000);
+</script>
+
+</body>
+</html>
